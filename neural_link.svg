@@ -1,0 +1,47 @@
+<svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg_neural" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#000000;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f2027;stop-opacity:1" />
+    </linearGradient>
+    <filter id="neonGlow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <rect width="600" height="400" fill="url(#bg_neural)" />
+  
+  <!-- Brain/Node graphic -->
+  <g transform="translate(300, 200)">
+    <!-- Central Hub -->
+    <circle cx="0" cy="0" r="20" fill="rgba(255, 0, 128, 0.8)" filter="url(#neonGlow)" />
+    
+    <!-- Nodes -->
+    <circle cx="-80" cy="-60" r="8" fill="#00ffcc" filter="url(#neonGlow)" />
+    <circle cx="80" cy="-60" r="8" fill="#00ffcc" filter="url(#neonGlow)" />
+    <circle cx="-100" cy="40" r="8" fill="#00ffcc" filter="url(#neonGlow)" />
+    <circle cx="100" cy="40" r="8" fill="#00ffcc" filter="url(#neonGlow)" />
+    <circle cx="0" cy="100" r="8" fill="#00ffcc" filter="url(#neonGlow)" />
+    
+    <!-- Connections -->
+    <line x1="0" y1="0" x2="-80" y2="-60" stroke="rgba(255, 0, 128, 0.5)" stroke-width="2" />
+    <line x1="0" y1="0" x2="80" y2="-60" stroke="rgba(255, 0, 128, 0.5)" stroke-width="2" />
+    <line x1="0" y1="0" x2="-100" y2="40" stroke="rgba(255, 0, 128, 0.5)" stroke-width="2" />
+    <line x1="0" y1="0" x2="100" y2="40" stroke="rgba(255, 0, 128, 0.5)" stroke-width="2" />
+    <line x1="0" y1="0" x2="0" y2="100" stroke="rgba(255, 0, 128, 0.5)" stroke-width="2" />
+    
+    <!-- Inter-node connections -->
+    <line x1="-80" y1="-60" x2="-100" y2="40" stroke="rgba(0, 255, 204, 0.3)" stroke-width="1" stroke-dasharray="5,5" />
+    <line x1="80" y1="-60" x2="100" y2="40" stroke="rgba(0, 255, 204, 0.3)" stroke-width="1" stroke-dasharray="5,5" />
+    
+    <!-- Data rings -->
+    <circle cx="0" cy="0" r="140" fill="none" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
+    <circle cx="0" cy="0" r="160" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="20" stroke-dasharray="40 100" />
+  </g>
+  
+  <text x="50%" y="360" font-family="Courier New, monospace" font-size="20" text-anchor="middle" fill="#ff0080" letter-spacing="4" filter="url(#neonGlow)">NEURAL LINK</text>
+</svg>

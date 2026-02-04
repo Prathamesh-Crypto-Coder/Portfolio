@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Portfolio</title>
+    <meta name="description" content="A futuristic 3D portfolio website floating in antigravity.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hud.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Critical CSS for loading state */
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        #ui-layer {
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .interactive {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <!-- HUD Overlay -->
+    <div class="hud-overlay">
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+        <div class="scanline"></div>
+    </div>
+
+    <main id="ui-layer">
+        <nav class="glass-panel interactive">
+            <div class="logo">ANTIGRAVITY <span class="version">v2.0</span></div>
+            <div class="links">
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <h1 class="hero-title" data-text="Defy Gravity">Defy <span class="highlight">Gravity</span>.</h1>
+            <p class="hero-subtitle">Elevating digital experiences to new dimensions.</p>
+            <button class="cta-button interactive">Initialize Launch</button>
+        </section>
+
+        <section class="content-section">
+            <div class="section-header">
+                <h2>Capabilities</h2>
+                <div class="line"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass-panel interactive">
+                    <div class="icon">⌬</div>
+                    <h3>Holographic UI</h3>
+                    <p>Designing interfaces that float in spatial dimensionality, focusing on depth and motion.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <div class="icon">▧</div>
+                    <h3>WebGL Engineering</h3>
+                    <p>Building high-performance 3D render pipelines directly in the browser using Three.js and GLSL.
+                    </p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <div class="icon">⚡</div>
+                    <h3>Cyberpunk Systems</h3>
+                    <p>Creating robust backend systems (Rust/Node) that power real-time data visualizations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="content-section">
+            <div class="section-header">
+                <h2>Selected Works</h2>
+                <div class="line"></div>
+            </div>
+            <div class="projects-grid">
+                <!-- Project Card 1 -->
+                <div class="glass-card interactive">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop"
+                            alt="Nebula OS">
+                    </div>
+                    <div class="card-content">
+                        <h3>Nebula OS</h3>
+                        <p>Spatial operating system interface design.</p>
+                        <div class="tags"><span>WebGL</span><span>React</span></div>
+                    </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="glass-card interactive">
+                    <div class="card-image">
+                        <img src="images/void_commerce.svg" alt="Void Commerce">
+                    </div>
+                    <div class="card-content">
+                        <h3>Void Commerce</h3>
+                        <p>Zero-gravity shopping experience.</p>
+                        <div class="tags"><span>Three.js</span><span>Shopify</span></div>
+                    </div>
+                </div>
+                <!-- Project Card 3 -->
+                <div class="glass-card interactive">
+                    <div class="card-image">
+                        <img src="images/aether_finance.svg" alt="Aether Finance">
+                    </div>
+                    <div class="card-content">
+                        <h3>Aether Finance</h3>
+                        <p>DeFi visualization dashboard.</p>
+                        <div class="tags"><span>D3.js</span><span>Vue</span></div>
+                    </div>
+                </div>
+                <!-- Project Card 4 -->
+                <div class="glass-card interactive">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop"
+                            alt="Quantum Chat">
+                    </div>
+                    <div class="card-content">
+                        <h3>Quantum Chat</h3>
+                        <p>Encrypted mesh communication.</p>
+                        <div class="tags"><span>WebRTC</span><span>Rust</span></div>
+                    </div>
+                </div>
+                <!-- Project Card 5 -->
+                <div class="glass-card interactive">
+                    <div class="card-image">
+                        <img src="images/neural_link.svg" alt="Neural Link">
+                    </div>
+                    <div class="card-content">
+                        <h3>Neural Link</h3>
+                        <p>Brain-Computer Interface visualizer.</p>
+                        <div class="tags"><span>WebGL</span><span>Python</span></div>
+                    </div>
+                </div>
+                <!-- Project Card 6 -->
+                <div class="glass-card interactive">
+                    <div class="card-image">
+                        <img src="images/terraform_mars.svg" alt="Terraform Mars">
+                    </div>
+                    <div class="card-content">
+                        <h3>Terraform Mars</h3>
+                        <p>Planet terraforming simulation dashboard.</p>
+                        <div class="tags"><span>Three.js</span><span>AI</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="content-section">
+            <div class="section-header">
+                <h2>Flight Log</h2>
+                <div class="line"></div>
+            </div>
+            <div class="about-container">
+                <div class="glass-panel large interactive about-text">
+                    <h3>Pilot: Prathamesh</h3>
+                    <p>I am a creative developer obsessed with the intersection of design and technology. I build
+                        immersive web experiences that transport users to other worlds. My stack includes Three.js,
+                        React, and Shader programming.</p>
+                    <p>Currently exploring the frontiers of <strong>WebGPU</strong> and <strong>Spatial
+                            Computing</strong>.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="number">05</span>
+                            <span class="label">Years in Orbit</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="number">42</span>
+                            <span class="label">Missions Complete</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline glass-panel interactive">
+                    <div class="timeline-item">
+                        <span class="date">2026</span>
+                        <h4>Senior Creative Tech</h4>
+                        <p>Leading immersive projects at CyberDyne Systems.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="date">2024</span>
+                        <h4>WebGL Developer</h4>
+                        <p>Freelance galaxy dweller building 3D sites.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="date">2022</span>
+                        <h4>Frontend Cadet</h4>
+                        <p>Started journey at TechCorp.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <div class="glass-panel form-panel interactive">
+                <h2>Establish Uplink</h2>
+                <p>Ready to initate a new collaboration? Send a transmission.</p>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Pilot Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Comms Frequency (Email)" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Message Data" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">Transmit</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="glass-footer">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#">GitHub</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+                <p>© 2026 Antigravity Portfolio. Systems Nominal.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

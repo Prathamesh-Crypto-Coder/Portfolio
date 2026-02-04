@@ -1,0 +1,43 @@
+<svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg_mars" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2b0505;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#521111;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="planet_grad" cx="50%" cy="50%" r="50%" fx="30%" fy="30%">
+      <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8a1c1c;stop-opacity:1" />
+    </radialGradient>
+    <filter id="heatGlow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <rect width="600" height="400" fill="url(#bg_mars)" />
+  
+  <!-- Planet -->
+  <circle cx="300" cy="180" r="100" fill="url(#planet_grad)" filter="url(#heatGlow)" />
+  <circle cx="300" cy="180" r="105" fill="none" stroke="rgba(255, 100, 100, 0.3)" stroke-width="2" />
+  
+  <!-- Orbital Elements -->
+  <ellipse cx="300" cy="180" rx="160" ry="40" fill="none" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1" transform="rotate(-15 300 180)" />
+  <circle cx="455" cy="150" r="5" fill="#fff" transform="rotate(-15 300 180)" />
+  
+  <!-- HUD Elements -->
+  <rect x="20" y="20" width="100" height="360" fill="none" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
+  <rect x="30" y="40" width="80" height="10" fill="rgba(255, 100, 100, 0.5)" />
+  <rect x="30" y="60" width="60" height="10" fill="rgba(255, 100, 100, 0.3)" />
+  <rect x="30" y="80" width="70" height="10" fill="rgba(255, 100, 100, 0.3)" />
+  
+  <!-- Scanlines -->
+  <line x1="0" y1="100" x2="600" y2="100" stroke="rgba(255, 0, 0, 0.1)" stroke-width="1" />
+  <line x1="0" y1="200" x2="600" y2="200" stroke="rgba(255, 0, 0, 0.1)" stroke-width="1" />
+  <line x1="0" y1="300" x2="600" y2="300" stroke="rgba(255, 0, 0, 0.1)" stroke-width="1" />
+  
+  <text x="480" y="360" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#ff6b6b" font-weight="bold">MARS 2.0</text>
+  <text x="480" y="380" font-family="monospace" font-size="12" text-anchor="middle" fill="#ffaaa">TERRAFORMING...</text>
+</svg>
